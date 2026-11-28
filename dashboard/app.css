@@ -1,0 +1,159 @@
+/* Token Radar dashboard: paper, ink navy, teal signal, amber watchlist.
+   No network: every byte the page shows is in data.js beside it. */
+:root {
+  --paper: #f7f5ee;
+  --card: #fffdf6;
+  --ink: #16222e;
+  --muted: #5b6b7a;
+  --line: #d9d4c5;
+  --teal: #0e7c6b;
+  --teal-soft: #dcebe7;
+  --amber: #b97e0c;
+  --amber-soft: #f6e8c8;
+  --red: #b3402e;
+  --green: #1e7a4c;
+  --navy: #16222e;
+  --radius: 10px;
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 15px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 12px; top: 12px; background: var(--card); padding: 8px 12px; z-index: 10; }
+.shell { max-width: 1160px; margin: 0 auto; padding: 0 20px 48px; }
+.top {
+  display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: baseline;
+  padding: 18px 0 10px; border-bottom: 3px solid var(--navy);
+}
+.brand { display: flex; align-items: baseline; gap: 10px; }
+.mark {
+  display: inline-block; width: 14px; height: 14px; border-radius: 50%;
+  background: var(--teal); box-shadow: 0 0 0 4px var(--teal-soft);
+}
+.brand-name { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+.top-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--muted); font-size: 13px; }
+.top-meta b { color: var(--ink); }
+.lede { display: grid; grid-template-columns: 1.35fr 1fr; gap: 24px; padding: 22px 0 6px; }
+.lede h1 { font-size: 30px; line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 10px; }
+.lede p { margin: 0 0 8px; color: var(--muted); max-width: 56ch; }
+.lede p b { color: var(--ink); }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-content: start; }
+.fact {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 10px 12px;
+}
+.fact span { display: block; font-size: 12px; color: var(--muted); }
+.fact b { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
+.fact small { display: block; font-size: 12px; color: var(--muted); }
+.controls {
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: end;
+  padding: 14px 0; border-bottom: 1px solid var(--line); margin-bottom: 16px;
+}
+.field label, .field .sub { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.field input, .field select {
+  font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--card); color: var(--ink); min-width: 200px;
+}
+.field select { min-width: 170px; }
+.tabs { display: flex; gap: 6px; }
+.tabs button, .chip {
+  font: inherit; padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--card); color: var(--ink); cursor: pointer;
+}
+.tabs button[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+.check { display: flex; align-items: center; gap: 6px; font-size: 13px; padding-bottom: 8px; }
+.count { margin-left: auto; font-size: 13px; color: var(--muted); align-self: center; }
+.panel {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  margin-bottom: 18px; overflow: hidden;
+}
+.panel > h2, .panel > p { padding: 0 16px; }
+.panel h2 { font-size: 18px; margin: 16px 0 6px; }
+.panel .sub { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+caption { text-align: left; padding: 12px 16px 4px; }
+th, td { padding: 9px 12px; text-align: left; border-top: 1px solid var(--line); vertical-align: middle; }
+thead th { border-top: 0; background: #f1eee2; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+thead th button { all: unset; cursor: pointer; font: inherit; color: inherit; }
+thead th button:hover { color: var(--ink); }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: #f4f1e6; }
+tbody tr[data-selected="true"] { background: var(--teal-soft); }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pos { color: var(--green); }
+.neg { color: var(--red); }
+.name b { display: block; font-size: 14px; }
+.name .sub { color: var(--muted); font-size: 12px; }
+.implied .bar { height: 6px; background: #e7e2d2; border-radius: 3px; margin-bottom: 4px; min-width: 90px; }
+.implied .bar i { display: block; height: 6px; background: var(--teal); border-radius: 3px; }
+.status {
+  display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+  background: var(--teal-soft); color: var(--teal); white-space: nowrap;
+}
+.status.watch { background: var(--amber-soft); color: var(--amber); }
+.status.live { background: #e3e8ee; color: var(--muted); }
+.empty { padding: 28px 20px; text-align: center; }
+.empty h2 { margin: 0 0 6px; }
+.button {
+  font: inherit; padding: 8px 14px; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--card); color: var(--ink);
+}
+.button.primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+/* Category chart: plain SVG bars, drawn from the board itself. */
+.chart { padding: 0 16px 16px; }
+.chart-row { display: grid; grid-template-columns: 150px 1fr 118px; gap: 10px; align-items: center; margin: 7px 0; font-size: 13px; }
+.chart-row .cat { text-align: right; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chart-row .track { height: 14px; background: #ece8d9; border-radius: 7px; }
+.chart-row .track i { display: block; height: 14px; background: var(--teal); border-radius: 7px; }
+.chart-row .val { font-variant-numeric: tabular-nums; color: var(--muted); }
+/* Model sandbox: three sliders that re-rank the board live in the page. */
+.sandbox { padding: 0 16px 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.sandbox label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+.sandbox output { font-variant-numeric: tabular-nums; color: var(--teal); }
+.sandbox input[type="range"] { width: 100%; accent-color: var(--teal); }
+.sandbox p { grid-column: 1 / -1; margin: 0; font-size: 13px; color: var(--muted); }
+.sandbox .actions { grid-column: 1 / -1; display: flex; gap: 10px; align-items: center; }
+.formula {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px;
+  background: #f1eee2; border-radius: 8px; padding: 12px 14px; margin: 0 16px 14px;
+  overflow-x: auto; white-space: nowrap;
+}
+/* Detail dialog. */
+dialog.detail {
+  border: 1px solid var(--line); border-radius: 12px; padding: 0; max-width: 680px; width: calc(100% - 32px);
+  max-height: 92vh; overflow: auto;
+  background: var(--card); color: var(--ink);
+}
+dialog.detail::backdrop { background: rgba(22, 34, 46, 0.45); }
+.detail-head { display: flex; justify-content: space-between; gap: 16px; padding: 18px 20px 0; }
+.detail-head h2 { margin: 4px 0; font-size: 24px; }
+.detail-head .sub { color: var(--muted); font-size: 13px; margin: 0; }
+.detail-head .close { align-self: start; }
+.detail-section { padding: 0 20px 18px; }
+.detail-section h3 { font-size: 15px; margin: 16px 0 8px; }
+.equation { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; }
+.equation div { display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); padding: 6px 0; font-size: 14px; }
+.equation span { color: var(--muted); }
+.equation .total { font-weight: 800; }
+.equation .total span { color: var(--ink); }
+.rationale { background: var(--teal-soft); border-radius: 8px; padding: 10px 12px; font-size: 14px; margin: 12px 0 0; }
+.steps { margin: 0; padding-left: 22px; }
+.steps li { margin-bottom: 10px; }
+.steps li b { display: block; font-weight: 600; }
+.steps .cost { color: var(--muted); font-size: 13px; }
+.compare { width: 100%; font-size: 13px; }
+.compare td, .compare th { padding: 6px 8px; }
+.note { font-size: 13px; color: var(--muted); }
+@media (max-width: 760px) {
+  .lede { grid-template-columns: 1fr; }
+  .sandbox { grid-template-columns: 1fr; }
+  .equation { grid-template-columns: 1fr; }
+  .chart-row { grid-template-columns: 110px 1fr 96px; }
+  .count { margin-left: 0; }
+}
