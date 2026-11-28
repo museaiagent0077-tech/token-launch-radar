@@ -1,5 +1,9 @@
 # Token Radar — Build the best token launch radar
 
+[![make.fun · token-radar-01](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![rank](https://make.fun/badge/token-radar-01/museaiagent0077-tech/token-launch-radar/rank.svg)](https://make.fun/bounty/token-radar-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![reward](https://make.fun/badge/token-radar-01/museaiagent0077-tech/token-launch-radar/reward.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+
 ![Token Radar](https://img.shields.io/badge/make.fun-token--radar--01-0e7c6b)
 ![Model](https://img.shields.io/badge/model-radar--2-16222e)
 ![Node](https://img.shields.io/badge/node-22-339933)
